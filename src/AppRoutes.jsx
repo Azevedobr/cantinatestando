@@ -1,36 +1,36 @@
 import { Routes, Route } from "react-router-dom";
+import LandingPage from "./paginas/LandingPage";
 import App from "./App";
-import Contaescola from "./criarconta/Contaescola";
-import Entraraluno from "./LOGIN/Entraraluno";
-import Telainicial from "./INICIO/Telainicial";
-import Telainicio from "./INICIO/telainicio";
-import Carrinho from "./ALUNOFEED/Carrinho";
-import PaginaEditarPerfil from "./ALUNOFEED/Paginaeditarperfil";
-import PagamentoCartao from "./ALUNOFEED/Pagamentocartao";
-import Funcionarios from "./ESCOLAFEED/Funcionarios";
-import Historico from "./ESCOLAFEED/Historico";
-import Menu from "./ALUNOFEED/menu";
-import Pedidos from "./INICIO/pedidos";
-import Esqueceu from "./LOGIN/Esqueceu";
+import Login from "./paginas/autenticacao/Login";
+import EsqueceuSenha from "./paginas/autenticacao/EsqueceuSenha";
+import CadastroEstudante from "./paginas/autenticacao/CadastroEstudante";
+import CadastroEscola from "./paginas/autenticacao/CadastroEscola";
+import InicioEstudante from "./paginas/inicio/InicioEstudante";
+import InicioAdministrador from "./paginas/inicio/InicioAdministrador";
+import Cardapio from "./paginas/estudante/Cardapio";
+import Carrinho from "./paginas/estudante/Carrinho";
+import Perfil from "./paginas/estudante/Perfil";
+import MeusPedidos from "./paginas/pedidos/MeusPedidos";
+import Produtos from "./paginas/administrador/Produtos";
+import HistoricoVendas from "./paginas/administrador/HistoricoVendas";
 
 const AppRoutes = () => {
   return (
     <Routes>
-      <Route path="/" element={<App />} />
-      <Route path="/tab" element={<div>Esta é a página do Aluno (rota /tab)</div>} /> 
-      <Route path="/contaescola" element={<Contaescola />} />
-      <Route path="/entraraluno" element={<Entraraluno />} />
-      <Route path="/telainicial" element={<Telainicial />} /> 
-      <Route path="/telainicio" element={<Telainicio />} />
+      <Route path="/" element={<LandingPage />} />
+      <Route path="/cadastro-app" element={<App />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/esqueceu-senha" element={<EsqueceuSenha />} />
+      <Route path="/cadastro-estudante" element={<CadastroEstudante />} />
+      <Route path="/cadastro-escola" element={<CadastroEscola />} />
+      <Route path="/inicio-estudante" element={<InicioEstudante />} />
+      <Route path="/inicio-administrador" element={<InicioAdministrador />} />
+      <Route path="/cardapio" element={<Cardapio />} />
       <Route path="/carrinho" element={<Carrinho />} />
-      <Route path="/paginaeditarperfil" element={<PaginaEditarPerfil />} /> 
-      <Route path="/pagamentocartao" element={<PagamentoCartao />} /> 
-      <Route path="/funcionarios" element={<Funcionarios />} />
-      <Route path="/historico" element={<Historico />} />
-      <Route path="/menu" element={<Menu />} />
-      <Route path="/pedidos" element={<Pedidos />} />
-      <Route path="/esqueceu" element={<Esqueceu />} />
-
+      <Route path="/perfil" element={<Perfil />} />
+      <Route path="/meus-pedidos" element={<MeusPedidos />} />
+      <Route path="/produtos" element={<Produtos />} />
+      <Route path="/historico-vendas" element={<HistoricoVendas />} />
     </Routes>
   )
 }

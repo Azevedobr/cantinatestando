@@ -48,17 +48,22 @@ function App() {
       return;
     }
 
-    const novoAluno = {
+    const novoUsuario = {
+      id: Date.now(),
       nome,
       email,
+      senha,
       escola: selectedSchool,
+      tipo: 'estudante',
       dataCadastro: new Date().toISOString()
     };
 
-    const alunosSalvos = JSON.parse(localStorage.getItem('alunos')) || [];
-    localStorage.setItem('alunos', JSON.stringify([...alunosSalvos, novoAluno]));
+    const usuarios = JSON.parse(localStorage.getItem('usuarios')) || [];
+    usuarios.push(novoUsuario);
+    localStorage.setItem('usuarios', JSON.stringify(usuarios));
+    localStorage.setItem('usuarioLogado', JSON.stringify(novoUsuario));
   
-    navigate('/telainicial');
+    navigate('/inicio-estudante');
   };
 
   return (
@@ -166,19 +171,19 @@ function App() {
           </button>
 
           <div className="food-footer">
-            <p>Já tem conta? <Link to="/entraraluno" className="food-link">Entrar</Link></p>
+            <p>Já tem conta? <Link to="/login" className="food-link">Entrar</Link></p>
             <div className="food-social">
               <button 
                 type="button"
                 className="food-access-btn"
-                onClick={() => navigate('/tab')}
+                onClick={() => navigate('/login')}
               >
                 Acesso Aluno
               </button>
               <button
                 type="button"
                 className="food-access-btn"
-                onClick={() => navigate('/contaescola')}
+                onClick={() => navigate('/cadastro-escola')}
               >
                 Acesso Escola
               </button>
